@@ -1,0 +1,45 @@
+@use '../../../styles/mixins' as *;
+
+.footer {
+  @include container;
+  padding-block: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.role,
+.location {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.links {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.link {
+  font-size: 0.875rem;
+  color: var(--muted);
+  transition: color 0.3s;
+  @include focus-ring;
+
+  &:hover {
+    color: var(--foreground);
+  }
+}
