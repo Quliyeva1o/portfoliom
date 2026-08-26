@@ -1,0 +1,9 @@
+@use './mixins' as *;
+
+.sr-only {
+  @include visually-hidden;
+}
+
+.no-scroll {
+  overflow: hidden;
+}

@@ -1,0 +1,22 @@
+:root {
+  --background: #0a0a0c;
+  --surface: #131316;
+  --surface-raised: #1a1a1f;
+  --foreground: #f3f3f1;
+  --muted: #8b8b93;
+  --border: #26262c;
+  --accent: #5b8cff;
+  --accent-foreground: #06070d;
+
+  --font-display: var(--font-space-grotesk), 'Segoe UI', sans-serif;
+  --font-body: var(--font-inter), 'Segoe UI', sans-serif;
+
+  --container-max: 1440px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-base: 0.6s;
+}
