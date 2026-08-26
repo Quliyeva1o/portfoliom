@@ -1,0 +1,30 @@
+@use '../../../styles/mixins' as *;
+
+.section {
+  @include container;
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.issuer {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.title {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
