@@ -1,0 +1,21 @@
+@use '../../../styles/mixins' as *;
+
+.btn {
+  @include focus-ring;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9em 1.8em;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--foreground);
+  transition: border-color 0.3s var(--ease-premium), background-color 0.3s var(--ease-premium);
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
