@@ -15,7 +15,9 @@ export function useGsap<T extends HTMLElement>(
   const scope = useRef<T>(null)
 
   useLayoutEffect(() => {
-    const ctx = gsap.context(() => callback(ctx, scope), scope)
+    const ctx = gsap.context(function (this: gsap.Context) {
+      callback(this, scope)
+    }, scope)
     return () => ctx.revert()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)
