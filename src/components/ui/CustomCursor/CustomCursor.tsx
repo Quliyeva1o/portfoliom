@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
@@ -13,9 +13,18 @@ export function CustomCursor() {
   const { variant, label } = useCursor()
   const dotRef = useRef<HTMLDivElement>(null)
   const ringRef = useRef<HTMLDivElement>(null)
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    if (isTouchOrSmall || reducedMotion) return
+    // Intentional mount-flag pattern: SSR/first hydration always renders null,
+    // then this flips to the real client value — avoids a hydration mismatch
+    // on touch devices where the server can't know the viewport.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (!mounted || isTouchOrSmall || reducedMotion) return
 
     function handleMove(event: MouseEvent) {
       gsap.to(dotRef.current, { x: event.clientX, y: event.clientY, duration: 0.1 })
@@ -24,9 +33,11 @@ export function CustomCursor() {
 
     window.addEventListener('mousemove', handleMove)
     return () => window.removeEventListener('mousemove', handleMove)
-  }, [isTouchOrSmall, reducedMotion])
+  }, [mounted, isTouchOrSmall, reducedMotion])
 
-  if (isTouchOrSmall) return null
+  // Render nothing until mounted so the SSR/first-hydration pass never has to
+  // guess the real device's viewport — avoids a hydration mismatch on touch devices.
+  if (!mounted || isTouchOrSmall) return null
 
   const ringClassName = [styles.ring, variant !== 'default' ? styles.visible : ''].filter(Boolean).join(' ')
 

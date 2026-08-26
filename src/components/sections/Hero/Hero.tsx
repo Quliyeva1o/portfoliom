@@ -13,12 +13,14 @@ export function Hero() {
       <div className={styles.grid} aria-hidden="true" />
       <HeroScene />
       <div className={styles.content}>
-        <RevealText as="h1" className={styles.name}>
-          RƏNA
-        </RevealText>
-        <RevealText as="h1" className={styles.name} delay={0.08}>
-          QULİYEVA
-        </RevealText>
+        <h1 className={styles.nameGroup}>
+          <RevealText as="span" className={styles.name}>
+            RƏNA
+          </RevealText>
+          <RevealText as="span" className={styles.name} delay={0.08}>
+            QULİYEVA
+          </RevealText>
+        </h1>
         <RevealText as="p" className={styles.role} delay={0.16}>
           FRONT-END
         </RevealText>

@@ -17,4 +17,19 @@ describe('CustomCursor', () => {
     )
     expect(container).toBeEmptyDOMElement()
   })
+
+  it('renders the cursor dot and ring once mounted on a desktop viewport', () => {
+    window.matchMedia = jest.fn().mockImplementation((query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    }))
+    const { container } = render(
+      <CursorProvider>
+        <CustomCursor />
+      </CursorProvider>,
+    )
+    expect(container).not.toBeEmptyDOMElement()
+  })
 })

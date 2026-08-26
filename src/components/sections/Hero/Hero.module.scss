@@ -25,7 +25,13 @@
   z-index: 1;
 }
 
+.nameGroup {
+  margin: 0;
+  font-weight: inherit;
+}
+
 .name {
+  display: block;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(3rem, 11vw, 9rem);
